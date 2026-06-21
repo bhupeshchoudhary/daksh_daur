@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+:root {
+  --navy: #001a4d;
+  --navy-dark: #001235;
+  --navy-light: #002663;
+  --gold: #c5a059;
+  --gold-light: #d4b87a;
+  --gold-dark: #a8863f;
+  --cream: #f5f0e8;
+}
+
+@theme inline {
+  --color-navy: var(--navy);
+  --color-navy-dark: var(--navy-dark);
+  --color-navy-light: var(--navy-light);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-gold-dark: var(--gold-dark);
+  --color-cream: var(--cream);
+  --font-display: var(--font-montserrat);
+  --font-serif: var(--font-cormorant);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--navy);
+  color: white;
+  font-family: var(--font-montserrat), system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--navy-dark);
+}
+
+.gold-gradient {
+  background: linear-gradient(135deg, #d4b87a 0%, #c5a059 50%, #a8863f 100%);
+}
+
+.gold-text-gradient {
+  background: linear-gradient(135deg, #e8cc8a 0%, #c5a059 50%, #a8863f 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.section-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--gold) 20%,
+    var(--gold) 80%,
+    transparent 100%
+  );
+  opacity: 0.4;
+}
