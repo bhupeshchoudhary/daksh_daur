@@ -11,14 +11,16 @@ export default function Home() {
   return (
     <>
       <Navbar />
+
       <main>
         <Hero />
-        <Philosophy />
+        {/* <Philosophy /> */}
         <UpcomingReleases />
         <Collections />
         <DaurWorld />
         <Connect />
       </main>
+
       <Footer />
     </>
   );

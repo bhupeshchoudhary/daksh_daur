@@ -20,9 +20,10 @@ export default function Button({
   };
 
   const variants = {
-    gold: "gold-gradient text-navy-dark font-bold uppercase tracking-[0.15em] hover:brightness-110",
+    gold: "gold-gradient text-navy-dark font-bold uppercase tracking-[0.15em] hover:brightness-110 shadow-md shadow-navy-dark/10",
+
     outline:
-      "border border-gold/60 text-gold font-medium uppercase tracking-[0.15em] hover:bg-gold/10",
+      "border border-gold/60 bg-white/10 text-navy-dark font-medium uppercase tracking-[0.15em] hover:bg-gold/10 hover:border-gold backdrop-blur-sm",
   };
 
   return (

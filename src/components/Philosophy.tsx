@@ -25,7 +25,7 @@ const craftImages = [
 
 export default function Philosophy() {
   return (
-    <section id="our-story" className="relative bg-navy py-24 lg:py-32">
+    <section id="our-story" className="relative py-24 lg:py-32">
       <div className="section-divider mx-auto mb-24 max-w-7xl" />
 
       <div className="mx-auto grid max-w-7xl items-center gap-16 px-6 lg:grid-cols-2 lg:gap-20 lg:px-10">
@@ -35,24 +35,31 @@ export default function Philosophy() {
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.7 }}
         >
-          <h2 className="mb-8 font-display text-2xl font-bold uppercase tracking-[0.2em] text-gold sm:text-3xl">
+          <p className="mb-3 text-xs font-medium uppercase tracking-[0.3em] text-gold">
+            Our Philosophy
+          </p>
+
+          <h2 className="mb-8 font-display text-2xl font-bold uppercase tracking-[0.2em] text-navy-dark sm:text-3xl">
             The DAUR Philosophy
           </h2>
-          <p className="mb-6 text-base leading-relaxed text-white/70 lg:text-lg">
-            At DAUR, we believe footwear is more than function — it is a statement
-            of identity. Every pair is born from an obsession with craftsmanship,
-            premium materials, and the pulse of global youth culture. We design for
-            those who refuse to blend in.
+
+          <p className="mb-6 text-base leading-relaxed text-navy-dark/75 lg:text-lg">
+            At DAUR, we believe footwear is more than function — it is a
+            statement of identity. Every pair is born from an obsession with
+            craftsmanship, premium materials, and the pulse of global youth
+            culture. We design for those who refuse to blend in.
           </p>
-          <p className="mb-10 text-base leading-relaxed text-white/60">
-            From hand-selected leathers to precision-engineered soles, each detail
-            reflects our commitment to excellence. DAUR is not just a brand — it is
-            a movement for the bold, the creative, and the unapologetically
-            individual.
+
+          <p className="mb-10 text-base leading-relaxed text-navy-dark/60">
+            From hand-selected leathers to precision-engineered soles, each
+            detail reflects our commitment to excellence. DAUR is not just a
+            brand — it is a movement for the bold, the creative, and the
+            unapologetically individual.
           </p>
+
           <Link
             href="#collections"
-            className="inline-flex items-center gap-2 text-sm font-medium uppercase tracking-[0.15em] text-gold transition-colors hover:text-gold-light"
+            className="inline-flex items-center gap-2 text-sm font-medium uppercase tracking-[0.15em] text-gold-dark transition-colors hover:text-gold"
           >
             Learn More
             <span aria-hidden="true">&rsaquo;</span>
@@ -74,7 +81,9 @@ export default function Philosophy() {
             {craftImages.map((img, i) => (
               <div
                 key={img.src}
-                className={`relative overflow-hidden ${img.className} ${i === 0 ? "min-h-[320px]" : "min-h-[155px]"}`}
+                className={`relative overflow-hidden ${img.className} ${
+                  i === 0 ? "min-h-[320px]" : "min-h-[155px]"
+                }`}
               >
                 <Image
                   src={img.src}
@@ -83,10 +92,12 @@ export default function Philosophy() {
                   className="object-cover transition-transform duration-700 hover:scale-105"
                   sizes="(max-width: 1024px) 50vw, 300px"
                 />
-                <div className="absolute inset-0 bg-navy/20" />
+
+                <div className="absolute inset-0 bg-navy-dark/10" />
               </div>
             ))}
           </div>
+
           <div className="absolute -bottom-6 -left-6 lg:hidden">
             <WireframeGlobe />
           </div>

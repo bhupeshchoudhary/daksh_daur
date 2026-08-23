@@ -27,23 +27,32 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 40);
+    };
+
+    window.addEventListener("scroll", onScroll, {
+      passive: true,
+    });
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
+      className={`fixed inset-x-0 top-0 z-[100] transition-all duration-500 ${
         scrolled
-          ? "bg-navy/95 backdrop-blur-md shadow-lg shadow-black/20"
+          ? "bg-[#f7f2e6]/90 shadow-lg shadow-navy-dark/10 backdrop-blur-md"
           : "bg-transparent"
       }`}
     >
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-10">
+      <nav className="relative z-[101] mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-10">
+
         <Link
           href="/"
-          className="font-serif text-2xl font-semibold tracking-[0.25em] text-gold lg:text-3xl"
+          className="font-serif text-2xl font-semibold tracking-[0.25em] text-navy-dark lg:text-3xl"
         >
           DAUR
         </Link>
@@ -53,7 +62,7 @@ export default function Navbar() {
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="text-xs font-medium uppercase tracking-[0.2em] text-white/80 transition-colors hover:text-gold"
+                className="text-xs font-medium uppercase tracking-[0.2em] text-navy-dark/75 transition-colors hover:text-gold"
               >
                 {"active" in link && link.active ? (
                   <>
@@ -72,7 +81,7 @@ export default function Navbar() {
           <button
             type="button"
             aria-label="Shopping bag"
-            className="text-white/80 transition-colors hover:text-gold"
+            className="text-navy-dark/75 transition-colors hover:text-gold"
           >
             <ShoppingBagIcon />
           </button>
@@ -81,32 +90,48 @@ export default function Navbar() {
             type="button"
             aria-label="Toggle menu"
             className="flex flex-col gap-1.5 md:hidden"
-            onClick={() => setMenuOpen(!menuOpen)}
+            onClick={() => setMenuOpen((value) => !value)}
           >
             <span
-              className={`block h-0.5 w-6 bg-gold transition-transform ${menuOpen ? "translate-y-2 rotate-45" : ""}`}
+              className={`block h-0.5 w-6 bg-gold transition-transform ${
+                menuOpen
+                  ? "translate-y-2 rotate-45"
+                  : ""
+              }`}
             />
+
             <span
-              className={`block h-0.5 w-6 bg-gold transition-opacity ${menuOpen ? "opacity-0" : ""}`}
+              className={`block h-0.5 w-6 bg-gold transition-opacity ${
+                menuOpen
+                  ? "opacity-0"
+                  : ""
+              }`}
             />
+
             <span
-              className={`block h-0.5 w-6 bg-gold transition-transform ${menuOpen ? "-translate-y-2 -rotate-45" : ""}`}
+              className={`block h-0.5 w-6 bg-gold transition-transform ${
+                menuOpen
+                  ? "-translate-y-2 -rotate-45"
+                  : ""
+              }`}
             />
           </button>
         </div>
       </nav>
 
       {menuOpen && (
-        <div className="border-t border-gold/20 bg-navy/98 px-6 py-6 md:hidden">
+        <div className="relative z-[100] border-t border-gold/20 bg-[#f7f2e6]/95 px-6 py-6 shadow-lg backdrop-blur-md md:hidden">
           <ul className="flex flex-col gap-5">
             {navLinks.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
                   onClick={() => setMenuOpen(false)}
-                  className="text-sm font-medium uppercase tracking-[0.2em] text-white/80 hover:text-gold"
+                  className="text-sm font-medium uppercase tracking-[0.2em] text-navy-dark/80 transition-colors hover:text-gold"
                 >
-                  {"active" in link && link.active ? `*${link.label}` : link.label}
+                  {"active" in link && link.active
+                    ? `*${link.label}`
+                    : link.label}
                 </Link>
               </li>
             ))}

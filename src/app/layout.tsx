@@ -18,7 +18,13 @@ export const metadata: Metadata = {
   title: "DAUR — Premium Footwear",
   description:
     "Step into your realm. DAUR premium sneakers — crafted for the bold, defined by you.",
-  keywords: ["sneakers", "premium footwear", "streetwear", "DAUR", "luxury shoes"],
+  keywords: [
+    "sneakers",
+    "premium footwear",
+    "streetwear",
+    "DAUR",
+    "luxury shoes",
+  ],
 };
 
 export default function RootLayout({
@@ -27,7 +33,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${montserrat.variable} ${cormorant.variable}`}>
+    <html
+      lang="en"
+      className={`${montserrat.variable} ${cormorant.variable}`}
+    >
       <body className="font-display antialiased">{children}</body>
     </html>
   );

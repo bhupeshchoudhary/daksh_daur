@@ -1,23 +1,35 @@
 @import "tailwindcss";
 
 :root {
-  --navy: #001a4d;
-  --navy-dark: #001235;
-  --navy-light: #002663;
-  --gold: #c5a059;
-  --gold-light: #d4b87a;
-  --gold-dark: #a8863f;
-  --cream: #f5f0e8;
+  --navy: #10213d;
+  --navy-dark: #07152b;
+  --navy-light: #243b5c;
+
+  --gold: #a67c35;
+  --gold-light: #c49a52;
+  --gold-dark: #7d5b24;
+
+  --cream: #f7f2e6;
+  --cream-light: #fcfaf3;
+
+  --text-primary: #17253b;
+  --text-secondary: #4f5968;
+  --text-muted: #707784;
+
+  --border-soft: rgba(166, 124, 53, 0.25);
 }
 
 @theme inline {
   --color-navy: var(--navy);
   --color-navy-dark: var(--navy-dark);
   --color-navy-light: var(--navy-light);
+
   --color-gold: var(--gold);
   --color-gold-light: var(--gold-light);
   --color-gold-dark: var(--gold-dark);
+
   --color-cream: var(--cream);
+
   --font-display: var(--font-montserrat);
   --font-serif: var(--font-cormorant);
 }
@@ -28,25 +40,72 @@
 
 html {
   scroll-behavior: smooth;
+  background: #f7f2e6;
 }
 
 body {
-  background: var(--navy);
-  color: white;
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text-primary);
   font-family: var(--font-montserrat), system-ui, sans-serif;
+  overflow-x: hidden;
+
+  background:
+    radial-gradient(
+      ellipse 70% 55% at 88% 82%,
+      rgba(229, 190, 153, 0.55) 0%,
+      rgba(239, 210, 178, 0.36) 25%,
+      rgba(247, 239, 222, 0.08) 55%,
+      transparent 75%
+    ),
+    radial-gradient(
+      ellipse 65% 60% at 48% 38%,
+      rgba(255, 254, 248, 0.98) 0%,
+      rgba(251, 247, 235, 0.85) 35%,
+      rgba(247, 239, 222, 0.42) 65%,
+      transparent 85%
+    ),
+    radial-gradient(
+      ellipse 60% 70% at 5% 58%,
+      rgba(232, 222, 200, 0.4) 0%,
+      rgba(244, 237, 220, 0.2) 45%,
+      transparent 75%
+    ),
+    linear-gradient(
+      135deg,
+      #f8f5ec 0%,
+      #f7f2e6 42%,
+      #f4e8d2 72%,
+      #eed6bd 100%
+    );
+
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-size: cover;
 }
 
 ::selection {
   background: var(--gold);
-  color: var(--navy-dark);
+  color: white;
 }
 
 .gold-gradient {
-  background: linear-gradient(135deg, #d4b87a 0%, #c5a059 50%, #a8863f 100%);
+  background: linear-gradient(
+    135deg,
+    var(--gold-light) 0%,
+    var(--gold) 50%,
+    var(--gold-dark) 100%
+  );
 }
 
 .gold-text-gradient {
-  background: linear-gradient(135deg, #e8cc8a 0%, #c5a059 50%, #a8863f 100%);
+  background: linear-gradient(
+    135deg,
+    #cda963 0%,
+    #a67c35 50%,
+    #805d25 100%
+  );
+
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -54,6 +113,7 @@ body {
 
 .section-divider {
   height: 1px;
+
   background: linear-gradient(
     90deg,
     transparent 0%,
@@ -61,5 +121,6 @@ body {
     var(--gold) 80%,
     transparent 100%
   );
-  opacity: 0.4;
+
+  opacity: 0.45;
 }

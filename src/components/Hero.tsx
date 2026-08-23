@@ -1,71 +1,167 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "framer-motion";
 import Button from "./Button";
 import WireframeDecor from "./WireframeDecor";
 
 export default function Hero() {
   return (
-    <section className="relative min-h-screen overflow-hidden">
-      <div className="absolute inset-0">
-        <Image
-          src="https://images.unsplash.com/photo-1552374196-c4e7f6d47604?w=1920&h=1080&fit=crop"
-          alt="Urban streetwear lifestyle"
-          fill
-          priority
-          className="object-cover object-center"
-          sizes="100vw"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-navy/90 via-navy/60 to-navy/30" />
-        <div className="absolute inset-0 bg-gradient-to-t from-navy via-transparent to-navy/40" />
+    <section
+      id="home"
+      className="relative min-h-screen overflow-hidden"
+    >
+      {/* =========================================================
+          SOFT BACKGROUND LIGHT
+          ========================================================= */}
+      <div
+        className="pointer-events-none absolute inset-0 z-0"
+        aria-hidden="true"
+      >
+        {/* Soft white glow */}
+        <div className="absolute left-[5%] top-[18%] h-72 w-72 rounded-full bg-white/35 blur-3xl" />
+
+        {/* Warm peach glow */}
+        <div className="absolute bottom-[-120px] right-[-80px] h-[550px] w-[550px] rounded-full bg-[#e6c19e]/25 blur-3xl" />
+
+        {/* Center glow */}
+        <div className="absolute left-[45%] top-[35%] h-80 w-80 rounded-full bg-white/20 blur-3xl" />
       </div>
 
+      {/* =========================================================
+          DECORATIVE WIREFRAME
+          ========================================================= */}
       <WireframeDecor />
 
-      <div className="relative mx-auto flex min-h-screen max-w-7xl items-center px-6 pt-24 lg:px-10">
-        <div className="grid w-full items-center gap-12 lg:grid-cols-2">
+      {/* =========================================================
+          HERO CONTENT
+          ========================================================= */}
+      <div className="relative z-10 mx-auto flex min-h-screen max-w-7xl items-center px-6 pb-16 pt-36 sm:pt-40 lg:px-10 lg:pb-20 lg:pt-36">
+
+        <div className="grid w-full items-center gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+
+          {/* =====================================================
+              LEFT SIDE — TEXT
+              ===================================================== */}
           <motion.div
-            initial={{ opacity: 0, y: 40 }}
+            initial={{ opacity: 0, y: 35 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="max-w-xl"
+            transition={{
+              duration: 0.8,
+              ease: "easeOut",
+            }}
+            className="relative z-20 max-w-xl"
           >
-            <p className="mb-4 text-xs font-medium uppercase tracking-[0.3em] text-gold/80">
+            {/* Small heading */}
+            <p className="mb-5 text-xs font-medium uppercase tracking-[0.3em] text-gold-dark">
               Premium Footwear
             </p>
-            <h1 className="mb-6 font-display text-4xl font-bold uppercase leading-tight tracking-wide text-gold sm:text-5xl lg:text-6xl">
-              Step Into
+
+            {/* Main heading */}
+            <h1 className="mb-7 font-display text-4xl font-bold uppercase leading-[1.03] tracking-wide text-navy-dark sm:text-5xl lg:text-6xl xl:text-7xl">
+              DAUR
               <br />
-              Your Realm
+              WRITE YOUR
               <br />
-              <span className="gold-text-gradient">DAUR.</span>
+
+              <span className="gold-text-gradient">
+                ERA
+              </span>
             </h1>
-            <p className="mb-10 text-base leading-relaxed text-white/75 sm:text-lg">
+
+            {/* Description */}
+            <p className="mb-10 max-w-md text-base leading-relaxed text-navy-dark/70 sm:text-lg">
               Unleash Your Potential. Defined by You.
             </p>
-            <Button size="lg">Explore the First Drop</Button>
+
+            {/* CTA */}
+            <Button size="lg">
+              Explore the First Drop
+            </Button>
           </motion.div>
 
+          {/* =====================================================
+              RIGHT SIDE — VIDEO
+              ===================================================== */}
           <motion.div
             initial={{ opacity: 0, x: 60 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.9, delay: 0.3, ease: "easeOut" }}
-            className="relative mx-auto hidden w-full max-w-md lg:block"
+            transition={{
+              duration: 0.9,
+              delay: 0.25,
+              ease: "easeOut",
+            }}
+            className="relative z-10 w-full"
           >
-            <div className="relative aspect-[3/4] overflow-hidden border border-gold/40 shadow-2xl shadow-black/50">
-              <Image
-                src="https://images.unsplash.com/photo-1606107557195-0a29cbf1c12a?w=600&h=800&fit=crop"
-                alt="DAUR signature high-top sneaker"
-                fill
-                className="object-cover"
-                sizes="(max-width: 1024px) 50vw, 400px"
+
+            {/* =================================================
+                DECORATIVE BACK FRAME
+                ================================================= */}
+            <div
+              className="pointer-events-none absolute -bottom-5 -right-5 h-full w-full border border-gold/30"
+              aria-hidden="true"
+            />
+
+            {/* =================================================
+                VIDEO FRAME
+
+                IMPORTANT:
+                No aspect-video.
+                No object-contain.
+                No object-cover.
+
+                The video determines its own height.
+                This eliminates the side gaps.
+                ================================================= */}
+            <div className="relative w-full overflow-hidden border border-gold/50 bg-transparent shadow-2xl shadow-navy-dark/15">
+
+              <video
+                className="block h-auto w-full"
+                src="/shoesvideo.mp4"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
               />
-              <div className="absolute inset-0 border-4 border-gold/20" />
+
+              {/* =================================================
+                  SUBTLE VIDEO OVERLAY
+                  ================================================= */}
+              <div
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-dark/20 via-transparent to-white/5"
+                aria-hidden="true"
+              />
+
+              {/* =================================================
+                  INNER GOLD FRAME
+                  ================================================= */}
+              <div
+                className="pointer-events-none absolute inset-0 border-4 border-gold/15"
+                aria-hidden="true"
+              />
+
+              {/* =================================================
+                  VIDEO LABEL
+                  ================================================= */}
+              <div className="absolute bottom-5 left-5 border border-white/30 bg-navy-dark/30 px-4 py-2 backdrop-blur-md">
+                <p className="text-[9px] font-medium uppercase tracking-[0.25em] text-white">
+                  DAUR / First Drop
+                </p>
+              </div>
             </div>
-            <div className="absolute -bottom-4 -right-4 h-full w-full border border-gold/30" />
           </motion.div>
+
         </div>
+      </div>
+
+      {/* =========================================================
+          SMALL DECORATIVE STAR
+          ========================================================= */}
+      <div
+        className="pointer-events-none absolute bottom-16 right-10 z-10 hidden text-3xl text-white/70 lg:block"
+        aria-hidden="true"
+      >
+        
       </div>
     </section>
   );
